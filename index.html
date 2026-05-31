@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Squad System 🔥</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+    }
+
+    li {
+      background: #1e293b;
+      margin: 10px auto;
+      width: 200px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🔥 Squad System 🔥</h1>
+
+<input type="text" id="namaSquad" placeholder="Nama squad">
+<br>
+<button onclick="joinSquad()">Join Squad</button>
+
+<h2>📋 List Squad</h2>
+<ul id="list"></ul>
+
+<script>
+  let squads = [];
+
+  function joinSquad() {
+    let nama = document.getElementById("namaSquad").value;
+
+    if (nama === "") {
+      alert("Isi nama dulu!");
+      return;
+    }
+
+    squads.push(nama);
+    document.getElementById("namaSquad").value = "";
+    display();
+  }
+
+  function display() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    squads.forEach(s => {
+      let li = document.createElement("li");
+      li.textContent = s;
+      list.appendChild(li);
+    });
+  }
+</script>
+
+</body>
+</html>
